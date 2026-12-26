@@ -1,12 +1,12 @@
-const CACHE_NAME = 'directdrop-v24';
+const CACHE_NAME = 'directdrop-v25';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=24',
-  './qrcode.js?v=24',
-  './zip.js?v=24',
-  './webrtc.js?v=24',
-  './app.js?v=24',
+  './styles.css?v=25',
+  './qrcode.js?v=25',
+  './zip.js?v=25',
+  './webrtc.js?v=25',
+  './app.js?v=25',
   './manifest.json',
   './icon.svg'
 ];

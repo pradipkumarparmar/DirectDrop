@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0c0f">
+  <meta name="theme-color" content="#2563eb">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="DirectDrop">
   <meta name="author" content="Pradip Parmar, Dhota">
   <meta name="description" content="DirectDrop — Direct file transfer between Android, iPhone, Windows, and Mac. By Pradip Parmar from Dhota.">
@@ -13,15 +13,15 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <link rel="stylesheet" href="./styles.css?v=24">
+  <link rel="stylesheet" href="./styles.css?v=25">
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Header -->
-    <header class="topbar">
+  <!-- Sticky White Navbar -->
+  <header class="navbar">
+    <div class="navbar-inner">
       <div class="brand">
-        <img src="./icon.svg" alt="DirectDrop" class="brand-logo" width="32" height="32">
-        <h1>DirectDrop</h1>
+        <img src="./icon.svg" alt="DirectDrop" class="brand-logo" width="34" height="34">
+        <h1 class="brand-title">DirectDrop</h1>
       </div>
       <div class="topbar-actions">
         <span id="statusPill" class="status-pill status-idle">
@@ -29,16 +29,18 @@
           <span id="statusPillText">Idle</span>
         </span>
         <button id="installBtn" class="icon-btn hidden" type="button" title="Install" aria-label="Install app">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         </button>
         <button id="settingsBtn" class="icon-btn" type="button" title="Settings" aria-label="Settings">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- Main Content -->
-    <main class="main">
+  <!-- Main Content -->
+  <main class="main">
+    <div class="container">
       <!-- CONNECT VIEW -->
       <section id="connectView" class="stack">
         <div class="tabs" role="tablist" aria-label="Connection mode">
@@ -47,7 +49,7 @@
         </div>
 
         <!-- TAB 1: CREATE ROOM -->
-        <div id="tab-host" class="panel tab-panel active">
+        <div id="tab-host" class="card studio-card tab-panel active">
           <div class="qr-stage">
             <div id="hostQrBox" class="qr-box" aria-label="Room QR code">
               <div class="qr-loading">Loading…</div>
@@ -75,8 +77,11 @@
         </div>
 
         <!-- TAB 2: JOIN ROOM -->
-        <div id="tab-join" class="panel tab-panel">
-          <label for="joinCodeInput" class="field-label">Room code</label>
+        <div id="tab-join" class="card studio-card tab-panel">
+          <div class="join-icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <label for="joinCodeInput" class="field-label center-label">Room code</label>
           <input
             id="joinCodeInput"
             class="code-input"
@@ -98,10 +103,10 @@
 
       <!-- CONNECTED TRANSFER VIEW -->
       <section id="transferView" class="stack hidden">
-        <div class="panel peer-bar">
+        <div class="card peer-bar">
           <div class="peer-left">
             <div id="peerIcon" class="peer-avatar" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
             </div>
             <div class="peer-meta-col">
               <div class="peer-name-row">
@@ -121,18 +126,18 @@
           Relayed connection. Connect both devices to the same Wi-Fi for faster speed.
         </div>
 
-        <!-- Drop Zone -->
-        <div id="dropZone" class="panel drop-zone" role="button" tabindex="0" aria-label="Select files to send">
-          <svg class="drop-svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          <h3>Drop files here</h3>
-          <div class="btn-row">
-            <button id="pickFilesBtn" class="btn btn-primary" type="button">Send files</button>
+        <!-- Studio Drop Zone -->
+        <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="Select files to send">
+          <div class="drop-icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
           </div>
+          <h3 class="drop-title">Drop files to send</h3>
+          <p class="drop-sub">Drag and drop your files here, or <button id="pickFilesBtn" class="link-btn" type="button">browse files</button>.</p>
           <input id="fileInput" type="file" multiple class="sr-only">
         </div>
 
         <!-- Transfers -->
-        <div class="panel">
+        <div class="card">
           <div class="section-head">
             <h3>Transfers <span id="transferCount" class="count-badge">0</span></h3>
             <div class="head-actions">
@@ -143,9 +148,9 @@
             </div>
           </div>
           <div id="saveFolderNote" class="muted-note hidden"></div>
-          <button id="grantFolderBtn" class="btn btn-secondary btn-sm hidden" type="button" style="width:100%;margin-bottom:10px">Enable auto-save to selected folder</button>
+          <button id="grantFolderBtn" class="btn btn-secondary btn-sm hidden full-btn" type="button">Enable auto-save to selected folder</button>
           <div id="iosHint" class="notice hidden">
-            Tap <strong>Save</strong> on each received file on iPhone Safari.
+            Tap <strong>Save</strong> or <strong>Download ZIP</strong> on iPhone Safari.
           </div>
           <div id="transferList" class="transfer-list">
             <div class="empty-state">No transfers yet</div>
@@ -153,25 +158,27 @@
         </div>
 
         <!-- Text / Link -->
-        <div class="panel">
+        <div class="card">
           <div class="section-head">
             <h3>Text &amp; links</h3>
           </div>
           <form id="textForm" class="text-form">
             <input id="textInput" type="text" placeholder="Type or paste text…" autocomplete="off">
-            <button class="btn btn-secondary btn-sm" type="submit">Send</button>
+            <button class="btn btn-primary btn-sm" type="submit">Send</button>
           </form>
           <div id="textList" class="text-list"></div>
         </div>
       </section>
-    </main>
+    </div>
+  </main>
 
-    <!-- Footer -->
-    <footer class="footer">
+  <!-- White Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
       <span>© 2026 Pradip Parmar from Dhota</span>
-      <span id="deviceLabel"></span>
-    </footer>
-  </div>
+      <span id="deviceLabel" class="footer-sub"></span>
+    </div>
+  </footer>
 
   <!-- Settings Modal -->
   <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
@@ -184,7 +191,7 @@
 
       <div class="setting-group">
         <label class="field-label" for="deviceNameInput">Device name</label>
-        <input id="deviceNameInput" class="select-input" type="text" maxlength="24" placeholder="e.g. Pradip's Phone" autocomplete="off">
+        <input id="deviceNameInput" class="select-input" type="text" maxlength="24" placeholder="e.g. Pocket Drive" autocomplete="off">
       </div>
 
       <div class="setting-group">
@@ -226,9 +233,9 @@
 
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-  <script src="./qrcode.js?v=24"></script>
-  <script src="./zip.js?v=24"></script>
-  <script src="./webrtc.js?v=24"></script>
-  <script src="./app.js?v=24"></script>
+  <script src="./qrcode.js?v=25"></script>
+  <script src="./zip.js?v=25"></script>
+  <script src="./webrtc.js?v=25"></script>
+  <script src="./app.js?v=25"></script>
 </body>
 </html>
