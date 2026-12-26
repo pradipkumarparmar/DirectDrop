@@ -1,28 +1,32 @@
 :root {
-  --bg: #f9fafb;
+  --bg: #f4f7ff;
   --surface: #ffffff;
-  --surface-soft: #f9fafb;
-  --surface-muted: #f3f4f6;
-  --border: #e5e7eb;
-  --border-light: #f3f4f6;
-  --text: #111827;
-  --text-secondary: #4b5563;
-  --muted: #6b7280;
-  --muted-light: #9ca3af;
+  --surface-soft: #f8faff;
+  --surface-muted: #e8efff;
+  --border: #dbe5f8;
+  --border-light: #e9effc;
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --muted: #64748b;
+  --muted-light: #94a3b8;
   --blue: #2563eb;
+  --indigo: #4f46e5;
+  --brand-grad: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  --brand-grad-hover: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%);
   --blue-hover: #1d4ed8;
   --blue-soft: #eff6ff;
-  --blue-border: #dbeafe;
-  --blue-glow: rgba(59, 130, 246, 0.14);
+  --indigo-soft: #eef2ff;
+  --blue-border: #bfdbfe;
+  --blue-glow: rgba(59, 130, 246, 0.22);
   --emerald: #059669;
   --emerald-soft: #ecfdf5;
-  --emerald-border: #d1fae5;
+  --emerald-border: #a7f3d0;
   --amber: #d97706;
   --amber-soft: #fffbeb;
-  --amber-border: #fde68a;
-  --danger: #dc2626;
-  --danger-soft: #fef2f2;
-  --danger-border: #fecaca;
+  --amber-border: #fcd34d;
+  --danger: #e11d48;
+  --danger-soft: #fff1f2;
+  --danger-border: #fecdd3;
 }
 
 *, *::before, *::after {
@@ -45,13 +49,20 @@ body {
   flex-direction: column;
   min-height: 100dvh;
   overflow-x: hidden;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+    var(--bg);
 }
 
 /* Sticky White Navbar */
 .navbar {
-  background: var(--surface);
-  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
-  border-bottom: 1px solid var(--border-light);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 12px rgba(37, 99, 235, 0.06);
+  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 40;
@@ -83,10 +94,10 @@ body {
 
 .brand-title {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1.24rem;
   font-weight: 900;
   letter-spacing: -0.025em;
-  background: linear-gradient(90deg, #1d4ed8, #3b82f6);
+  background: linear-gradient(90deg, #1d4ed8, #4f46e5, #0ea5e9);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -210,9 +221,9 @@ body {
   color: var(--text);
 }
 .tab.active {
-  background: var(--surface);
-  color: var(--blue);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  background: var(--brand-grad);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
 }
 
 .tab-panel {
@@ -286,12 +297,13 @@ body {
 
 /* Join icon tile */
 .join-icon-tile {
-  width: 68px;
-  height: 68px;
+  width: 72px;
+  height: 72px;
   margin: 0 auto 18px;
-  border-radius: 20px;
-  background: var(--blue-soft);
-  color: var(--blue);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #2563eb 0%, #6366f1 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -299,10 +311,10 @@ body {
 
 /* Room code */
 .code-box {
-  background: var(--surface-soft);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 13px 16px;
+  background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+  border: 1px solid #c7d2fe;
+  border-radius: 18px;
+  padding: 14px 16px;
   margin-bottom: 12px;
 }
 .field-caption {
@@ -311,7 +323,7 @@ body {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--muted-light);
+  color: var(--indigo);
   margin-bottom: 4px;
 }
 .code-row {
@@ -321,11 +333,14 @@ body {
 }
 .room-code {
   flex: 1;
-  font-size: 1.6rem;
-  font-weight: 800;
+  font-size: 1.65rem;
+  font-weight: 900;
   letter-spacing: 0.16em;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  color: var(--text);
+  background: linear-gradient(90deg, #1e3a8a, #4338ca);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .field-label {
@@ -414,13 +429,13 @@ body {
   border-radius: 11px;
 }
 .btn-primary {
-  background: var(--blue);
+  background: var(--brand-grad);
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
 }
 .btn-primary:hover {
-  background: var(--blue-hover);
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
+  background: var(--brand-grad-hover);
+  box-shadow: 0 8px 22px rgba(79, 70, 229, 0.36);
 }
 .btn-secondary {
   background: var(--surface);
@@ -500,8 +515,9 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 14px;
-  background: var(--blue-soft);
-  color: var(--blue);
+  background: var(--brand-grad);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -570,8 +586,8 @@ body {
 /* Signature Dashed Studio Drop Zone (matching PassportMaker!) */
 .drop-zone {
   position: relative;
-  border: 2.5px dashed var(--border);
-  background: var(--surface);
+  border: 2.5px dashed #93c5fd;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f8ff 100%);
   border-radius: 36px;
   padding: 44px 24px;
   min-height: 290px;
@@ -586,22 +602,23 @@ body {
 }
 .drop-zone:hover,
 .drop-zone.dragover {
-  border-color: #3b82f6;
-  box-shadow: 0 20px 50px var(--blue-glow);
+  border-color: #2563eb;
+  box-shadow: 0 22px 52px var(--blue-glow);
 }
 .drop-icon-tile {
   padding: 22px;
   border-radius: 28px;
   margin-bottom: 20px;
-  background: var(--surface-soft);
-  color: #3b82f6;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-  transition: transform 0.22s ease, background 0.22s ease;
+  background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%);
+  color: #2563eb;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.16);
+  transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease;
 }
 .drop-zone:hover .drop-icon-tile,
 .drop-zone.dragover .drop-icon-tile {
-  background: var(--blue-soft);
-  transform: rotate(-6deg) scale(1.04);
+  background: var(--brand-grad);
+  color: #ffffff;
+  transform: rotate(-6deg) scale(1.05);
 }
 .drop-title {
   margin: 0 0 8px;
@@ -743,14 +760,14 @@ body {
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: linear-gradient(135deg, #eff6ff 0%, #e0e7ff 100%);
+  border: 1px solid #c7d2fe;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.7rem;
   font-weight: 800;
-  color: var(--blue);
+  color: #4338ca;
   overflow: hidden;
   flex-shrink: 0;
   text-transform: uppercase;
@@ -802,11 +819,11 @@ body {
 .progress-fill {
   height: 100%;
   border-radius: 999px;
-  background: var(--blue);
+  background: var(--brand-grad);
   transition: width 0.12s linear;
 }
 .progress-fill.done {
-  background: var(--emerald);
+  background: linear-gradient(90deg, #10b981, #059669);
 }
 .progress-fill.err {
   background: var(--danger);
